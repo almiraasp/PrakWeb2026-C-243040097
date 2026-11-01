@@ -1,4 +1,4 @@
-.counter {
+/*.counter {
   font-size: 16px;
   padding: 5px 10px;
   border-radius: 5px;
@@ -181,4 +181,39 @@
     right: 0;
     border-right-color: var(--border);
   }
+}*/
+
+.kartu-profil {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+  width: 300px;
+  background-color: #f0f6ff;
+}
+
+.kartu-profil h2 {
+  color: #24527a;
+}
+
+.kartu-profil p {
+  color: #333;
+}
+
+.badge-skill {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: #1e40af;
+  padding: 8px 14px;
+  margin: 5px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.item-matkul {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 10px 0;
+  background-color: #f8f9fa;
 }

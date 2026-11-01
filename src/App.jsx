@@ -1,4 +1,4 @@
-import { useState } from 'react'
+/* import { useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
@@ -119,4 +119,39 @@ function App() {
   )
 }
 
-export default App
+export default App */
+
+import "./App.css";
+import KartuProfil from "./KartuProfil";
+import BadgeSkill from "./BadgeSkill";
+import ItemMatkul from "./ItemMatkul";
+
+function App() {
+  return (
+    <>
+      <div>
+        <h1>Profil Mahasiswa</h1>
+
+        <KartuProfil nama="Almira" nim="243040097" prodi="Teknik Informatika" />
+      </div>
+
+      <div>
+        <h2>Keahlian</h2>
+        <BadgeSkill namaSkill="HTML" />
+        <BadgeSkill namaSkill="CSS" />
+        <BadgeSkill namaSkill="JavaScript" />
+        <BadgeSkill namaSkill="React JS" />
+      </div>
+
+      <div>
+        <h2>Daftar Mata Kuliah</h2>
+
+        <ItemMatkul nama="Pemograman Web" dosen="R. Sandhika Galih Amalga, ST., MT." SKS="3" />
+
+        <ItemMatkul nama="Pemograman Berorientasi Objek" dosen="Dr. Ayi Purbasari, S.T., M.T." SKS="3" />
+      </div>
+    </>
+  );
+}
+
+export default App;
