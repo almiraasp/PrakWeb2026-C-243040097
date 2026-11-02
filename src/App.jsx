@@ -1,156 +1,138 @@
-/* import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
-
-export default App */
-
+import { useState } from "react";
 import "./App.css";
-import KartuProfil from "./KartuProfil";
-import BadgeSkill from "./BadgeSkill";
-import ItemMatkul from "./ItemMatkul";
+import ProjectCard from "./ProjectCard";
 
 function App() {
+  const [halaman, setHalaman] = useState("home");
+
   return (
-    <>
-      <div>
-        <h1>Profil Mahasiswa</h1>
+    <div className="app">
+      <header className="navbar">
+        <h2>PRAKTIKUM WEB.</h2>
+        <span>Semester 5</span>
+      </header>
 
-        <KartuProfil nama="Almira" nim="243040097" prodi="Teknik Informatika" />
-      </div>
+      <main className="container">
+        {halaman === "home" && (
+          <>
+            <section className="welcome">
+              <p>MY LEARNING SPACE</p>
+              <h1>Learning Dashboard 👋</h1>
+              <p>Dokumentasi latihan dan tugas Praktikum Web.</p>
+            </section>
 
-      <div>
-        <h2>Keahlian</h2>
-        <BadgeSkill namaSkill="HTML" />
-        <BadgeSkill namaSkill="CSS" />
-        <BadgeSkill namaSkill="JavaScript" />
-        <BadgeSkill namaSkill="React JS" />
-      </div>
+            <section className="pertemuan">
+              <h2>Daftar Pertemuan</h2>
 
-      <div>
-        <h2>Daftar Mata Kuliah</h2>
+              <div className="meeting-card">
+                <div>
+                  <span className="status">Selesai</span>
+                  <h3>Pertemuan 01</h3>
+                  <p>Fondasi Pengembangan Frontend</p>
+                </div>
 
-        <ItemMatkul nama="Pemograman Web" dosen="R. Sandhika Galih Amalga, ST., MT." SKS="3" />
+                <div className="menu-pertemuan">
+                  <button onClick={() => setHalaman("latihan")}>📘 Latihan Pertemuan 01</button>
 
-        <ItemMatkul nama="Pemograman Berorientasi Objek" dosen="Dr. Ayi Purbasari, S.T., M.T." SKS="3" />
-      </div>
-    </>
+                  <button onClick={() => setHalaman("tugas")}>📋 Tugas Pertemuan 01</button>
+                </div>
+              </div>
+
+              <div className="meeting-card">
+                <div>
+                  <span className="status belum">Belum tersedia</span>
+                  <h3>Pertemuan 02</h3>
+                  <p>Materi pertemuan berikutnya</p>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
+
+        {halaman === "latihan" && (
+          <section className="detail-page">
+            <button className="back-button" onClick={() => setHalaman("home")}>
+              ← Kembali ke Dashboard
+            </button>
+
+            <h1>Latihan Pertemuan 01</h1>
+            <p>Fondasi Pengembangan Frontend</p>
+
+            <div className="meeting-card">
+              <h3>Daftar Latihan</h3>
+              <p>Latihan komponen React, props, dan materi praktikum lainnya.</p>
+              {/* Tambahkan daftar latihan di sini */}
+            </div>
+          </section>
+        )}
+
+        {halaman === "tugas" && (
+          <section className="detail-page">
+            <button className="back-button" onClick={() => setHalaman("home")}>
+              ← Kembali ke Dashboard
+            </button>
+
+            {/* Hero Section */}
+            <section className="portofolio-hero">
+              <p className="hero-label">MY PORTOFOLIO</p>
+              <h1>Hello, I'm Almiraa!</h1>
+              <h3>Informatics Engineering Student</h3>
+              <p className="hero-description">Berikut merupakan beberapa proyek yang pernah saya kerjakan selama perkuliahan.</p>
+            </section>
+
+            {/* Project Section */}
+            <section className="portofolio-projects">
+              <div className="section-heading">
+                <h2>My Projects</h2>
+                <p>Explore my work and learning journey.</p>
+              </div>
+
+              <div className="project-list">
+                {/* Project 1 */}
+                <ProjectCard
+                  nama="Pengembangan Aplikasi Berbasis Web"
+                  deskripsi="2025 | Proyek Kuliah - Pemrograman Web. Mengembangkan website menggunakan HTML, CSS, dan PHP untuk mengelola informasi dan kebutuhan fungsional website."
+                  teknologi={["PHP", "HTML", "CSS"]}
+                  repository="https://github.com/almiraasp/pw2025_tubes_243040097"
+                />
+
+                {/* Project 2 */}
+                <ProjectCard
+                  nama="Perancangan dan Konfigurasi Jaringan"
+                  deskripsi="2026 | Praktikum Kuliah - Infrastruktur Pendukung Aplikasi. Merancang topologi jaringan, melakukan konfigurasi perangkat, pengalamatan IP, serta pengujian konektivitas menggunakan Cisco Packet Tracer."
+                  teknologi={["Cisco Packet Tracer", "IP Addressing", "Network Configuration"]}
+                  repository="https://github.com/almiraasp/PrakWeb2026-C-243040097"
+                />
+
+                {/* Project 3 */}
+                <ProjectCard
+                  nama="Perancangan Sistem dan Prototype"
+                  deskripsi="2026 | Proyek Kuliah - Sistem Berorientasi Objek. Mengidentifikasi kebutuhan pengguna, merancang alur sistem menggunakan UML, serta membuat prototipe antarmuka aplikasi."
+                  teknologi={["Use Case Diagram", "UML", "Activity Diagram", "Figma"]}
+                  repository="https://github.com/almiraasp/PrakWeb2026-C-243040097"
+                />
+
+                {/* Project 4 */}
+                <ProjectCard
+                  nama="Analisis Sistem Informasi"
+                  deskripsi="2026 | Proyek Kuliah - Analisis Sistem. Menganalisis proses bisnis penjualan makanan dan mengidentifikasi kebutuhan sistem untuk merancang sistem informasi yang sesuai."
+                  teknologi={["Business Process", "System Analysis", "System Design"]}
+                  repository="https://github.com/almiraasp/PrakWeb2026-C-243040097"
+                />
+
+                {/* Project 5 */}
+                <ProjectCard
+                  nama="Pengembangan Aplikasi Koperasi Simpan Pinjam"
+                  deskripsi="2026 | Proyek Kuliah - Pemrograman Berorientasi Objek. Mengembangkan aplikasi koperasi simpan pinjam menggunakan Java dengan antarmuka Java Swing dan basis data MySQL."
+                  teknologi={["Java", "Java Swing", "MySQL"]}
+                  repository="https://github.com/almiraasp/PrakWeb2026-C-243040097"
+                />
+              </div>
+            </section>
+          </section>
+        )}
+      </main>
+    </div>
   );
 }
 
