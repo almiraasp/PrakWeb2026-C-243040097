@@ -1,7 +1,6 @@
 /* ==============================
    GLOBAL STYLE
 ============================== */
-
 * {
   margin: 0;
   padding: 0;
@@ -17,7 +16,6 @@ body {
 /* ==============================
    NAVBAR
 ============================== */
-
 .navbar {
   background: #172554;
   color: white;
@@ -35,7 +33,6 @@ body {
 /* ==============================
    MAIN CONTAINER
 ============================== */
-
 .container {
   width: 84%;
   max-width: 1100px;
@@ -45,7 +42,6 @@ body {
 /* ==============================
    DASHBOARD
 ============================== */
-
 .welcome {
   background: #dbeafe;
   padding: 35px;
@@ -129,7 +125,6 @@ body {
 /* ==============================
    DETAIL PAGE
 ============================== */
-
 .detail-page {
   padding-bottom: 40px;
 }
@@ -141,7 +136,6 @@ body {
 /* ==============================
    PORTOFOLIO HERO
 ============================== */
-
 .portofolio-hero {
   background: #dbeafe;
   border: 1px solid #bfdbfe;
@@ -189,7 +183,6 @@ body {
 /* ==============================
    PROJECT SECTION
 ============================== */
-
 .portofolio-projects {
   margin-top: 0;
   margin-bottom: 40px;
@@ -226,9 +219,7 @@ body {
 
 /* ==============================
    PROJECT CARD
-   DESAIN DIPERTAHANKAN
 ============================== */
-
 .project-card {
   background: #ffffff;
   padding: 24px;
@@ -287,7 +278,6 @@ body {
 /* ==============================
    RESPONSIVE
 ============================== */
-
 @media (max-width: 600px) {
   .container {
     width: 90%;
