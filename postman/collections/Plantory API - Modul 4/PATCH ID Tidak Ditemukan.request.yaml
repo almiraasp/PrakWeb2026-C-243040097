@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:3000/api/tanaman/999
+method: PATCH
+body:
+  type: json
+  content: "{\r\n  \"lokasi\": \"Taman\"\r\n}"
+order: 6000

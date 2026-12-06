@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:3000/api/tanaman/4
+method: PATCH
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \  \"lokasi\": \"Ruang Keluarga\",\r
+
+    \  \"frekuensiSiram\": \"3 kali seminggu\",\r
+
+    \  \"catatan\": \"Tanaman dipindahkan ke tempat yang lebih terang.\"\r
+
+    }\r\n"
+order: 5000

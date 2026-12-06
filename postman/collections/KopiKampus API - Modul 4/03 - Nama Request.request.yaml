@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:3000/api/menu
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"nama\": \"Matcha Latte\",\r
+
+    \  \"kategori\": \"Non-Kopi\",\r
+
+    \  \"harga\": 24000\r
+
+    }"
+order: 3000

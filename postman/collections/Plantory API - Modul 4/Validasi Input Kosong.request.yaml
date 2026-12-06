@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://localhost:3000/api/tanaman
+method: POST
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \  \"nama\": \"\",\r
+
+    \  \"jenis\": \"Tanaman Hias\",\r
+
+    \  \"lokasi\": \"Kamar\",\r
+
+    \  \"frekuensiSiram\": \"2 kali seminggu\",\r
+
+    \  \"status\": \"Sehat\",\r
+
+    \  \"catatan\": \"\"\r
+
+    }\r\n"
+order: 4000
